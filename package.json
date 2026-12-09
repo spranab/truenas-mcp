@@ -1,5 +1,6 @@
 {
   "name": "truenas-mcp",
+  "mcpName": "io.github.spranab/truenas-mcp",
   "version": "1.0.2",
   "description": "Manage TrueNAS SCALE from an AI agent — 278 actions across 18 categories behind one hierarchical MCP tool (~200 tokens of context instead of ~28k). Destructive operations require explicit confirmation.",
   "type": "module",
