@@ -77,6 +77,7 @@ npm install -g truenas-mcp
 | `TRUENAS_URL` | Yes | TrueNAS instance URL (e.g. `https://truenas.local`) |
 | `TRUENAS_API_KEY` | Yes | API key from TrueNAS UI: **Settings > API Keys > Add** |
 | `TRUENAS_VERIFY_SSL` | No | Set to `false` to skip SSL verification (self-signed certs) |
+| `TRUENAS_MCP_SHOW_SECRETS` | No | Set to `1` to turn off secret redaction (see Safety). Leave unset unless you need raw key material in the client |
 
 ### Claude Desktop Configuration
 
@@ -209,6 +210,13 @@ All destructive operations require `confirm: true` in params:
 
 Without `confirm: true`, these actions return an error message explaining what would happen.
 
+**Secrets are redacted** from every result, resource and error before it reaches the client, since
+anything returned lands in the model's context and the client's logs. That covers certificate
+private keys, SSH host and key-pair private keys, cloud sync credentials, passwords, tokens,
+webhook URLs and Kerberos keytabs, plus any PEM private key in any field, including through
+`truenas_api_call`. Public material (certificates, public keys, fingerprints) is kept. Set
+`TRUENAS_MCP_SHOW_SECRETS=1` to turn this off.
+
 ## API Compatibility
 
 Built for **TrueNAS SCALE** REST API v2.0. Compatible with TrueNAS SCALE 22.x through 25.x.
@@ -220,6 +228,7 @@ git clone https://github.com/spranab/truenas-mcp
 cd truenas-mcp
 npm install
 npm run build
+npm test     # build + tests
 npm run dev  # watch mode
 ```
 

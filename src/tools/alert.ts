@@ -195,7 +195,7 @@ export function register(server: McpServer, client: TrueNASClient): void {
 
   server.tool(
     "certificate_get",
-    "Get a specific certificate by its numeric ID. Returns full certificate details including the PEM content.",
+    "Get a specific certificate by its numeric ID. Returns full certificate details including the certificate PEM; the private key is redacted.",
     {
       id: z.number().describe("Numeric ID of the certificate"),
     },
