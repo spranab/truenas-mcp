@@ -42,8 +42,13 @@ export class TrueNASClient {
     };
   }
 
-  private url(path: string): string {
-    const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  url(path: string): string {
+    let cleanPath = path.startsWith("/") ? path : `/${path}`;
+    // Callers may pass the full REST path ("/api/v2.0/pool"), as the README's
+    // truenas_api_call examples do; don't prefix it twice.
+    if (cleanPath === "/api/v2.0" || cleanPath.startsWith("/api/v2.0/")) {
+      cleanPath = cleanPath.slice("/api/v2.0".length) || "/";
+    }
     return `${this.baseUrl}/api/v2.0${cleanPath}`;
   }
 

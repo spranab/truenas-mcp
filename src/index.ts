@@ -4,6 +4,7 @@ import { z } from "zod";
 import { TrueNASClient } from "./client.js";
 import { buildRegistry } from "./tools/index.js";
 import { registerResources } from "./resources.js";
+import { redactText, renderToolResult } from "./redact.js";
 
 export interface ServerConfig {
   baseUrl: string;
@@ -20,7 +21,7 @@ export function createServer(config: ServerConfig): McpServer {
 
   const server = new McpServer({
     name: "truenas-mcp",
-    version: "1.0.0",
+    version: "1.0.2",
     description:
       "Comprehensive MCP server for TrueNAS SCALE — 278 tools behind a single hierarchical interface",
   });
@@ -77,29 +78,13 @@ Categories: system, storage, sharing, network, account, disk, vm, app, update, c
       // Mode 3: Execute action
       try {
         const result = await registry.execute(category, action, params || {});
-
-        // If the handler returned an MCP-shaped response, pass it through
-        if (
-          result &&
-          typeof result === "object" &&
-          "content" in (result as Record<string, unknown>)
-        ) {
-          return result as { content: Array<{ type: "text"; text: string }> };
-        }
-
-        // Otherwise wrap the result
-        return {
-          content: [
-            {
-              type: "text" as const,
-              text: typeof result === "string" ? result : JSON.stringify(result, null, 2),
-            },
-          ],
-        };
+        // Secrets never leave this server (see redact.ts).
+        return renderToolResult(result);
       } catch (err: unknown) {
         const message = err instanceof Error ? err.message : String(err);
         return {
-          content: [{ type: "text" as const, text: `Error: ${message}` }],
+          // An API error can echo the submitted values back.
+          content: [{ type: "text" as const, text: redactText(`Error: ${message}`) }],
           isError: true,
         };
       }

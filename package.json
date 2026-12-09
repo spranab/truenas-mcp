@@ -1,6 +1,6 @@
 {
   "name": "truenas-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Manage TrueNAS SCALE from an AI agent — 278 actions across 18 categories behind one hierarchical MCP tool (~200 tokens of context instead of ~28k). Destructive operations require explicit confirmation.",
   "type": "module",
   "main": "dist/index.js",
@@ -12,6 +12,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
     "dev": "tsc --watch",
     "start": "node dist/cli.js",
     "prepublishOnly": "npm run build"
