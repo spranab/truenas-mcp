@@ -250,6 +250,28 @@ Other MCP servers and agent infrastructure built by the same author:
   server from an AI assistant, 30+ actions behind one hierarchical tool.
 - [icantmarket-mcp](https://github.com/spranab/icantmarket-mcp) — browse
   products and post asks/reviews on icantmarket from any MCP client.
+- [yantrikdb](https://github.com/yantrikos/yantrikdb) — embeddable cognitive
+  memory engine (Rust + Python bindings) for AI agents.
+- [yantrikdb-server](https://github.com/yantrikos/yantrikdb-server) —
+  self-hosted cognitive memory database: consolidation, contradiction
+  detection, temporal decay.
+- [yantrikdb-client](https://github.com/yantrikos/yantrikdb-client) —
+  Python client SDK for YantrikDB.
+- [yantrikdb-hermes-plugin](https://github.com/yantrikos/yantrikdb-hermes-plugin)
+  — YantrikDB memory provider for NousResearch/hermes-agent.
+- [langchain-yantrikdb](https://github.com/yantrikos/langchain-yantrikdb) —
+  LangChain integration for YantrikDB (VectorStore + ChatMessageHistory).
+- [yantrik-memory](https://github.com/yantrikos/yantrik-memory) —
+  framework-agnostic Python memory layer for AI agents, powered by YantrikDB.
+- [openclaw-memory-yantrikdb](https://github.com/yantrikos/openclaw-memory-yantrikdb)
+  — OpenClaw memory-slot plugin backed by YantrikDB.
+- [contextcache](https://github.com/spranab/contextcache) — compiles tool
+  schemas into a reusable KV cache instead of re-prefilling them on every
+  LLM request.
+- [tier](https://github.com/yantrikos/tier) — adapts tool-schema
+  presentation to model size so small models can find the right tool.
+- [chronicler](https://github.com/yantrikos/chronicler) — self-hosted AI
+  roleplay client with memory that survives long campaigns.
 
 ## License
 
