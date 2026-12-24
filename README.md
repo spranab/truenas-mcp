@@ -1,5 +1,7 @@
 # truenas-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-spranab-truenas-mcp-7b51d694/badge.svg)](https://www.tensorblock.co/mcp/servers/github-spranab-truenas-mcp-7b51d694)
+
 [![npm](https://img.shields.io/npm/v/truenas-mcp)](https://www.npmjs.com/package/truenas-mcp)
 [![npm downloads](https://img.shields.io/npm/dm/truenas-mcp)](https://www.npmjs.com/package/truenas-mcp)
 [![license](https://img.shields.io/npm/l/truenas-mcp)](https://github.com/spranab/truenas-mcp/blob/master/LICENSE)
